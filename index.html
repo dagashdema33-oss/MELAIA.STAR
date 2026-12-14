@@ -92,7 +92,11 @@
       border-radius: 5px;
       cursor: pointer;
     }
-    button.dark, button.selected {
+    button.dark {
+      background: #151515;
+      color: #fff;
+    }
+    button.selected {
       background: #151515;
       color: #fff;
     }
@@ -271,7 +275,7 @@
     </div>
 
     <div class="card out-box">
-      <canvas id="outCanvas" width="520" height="800"></canvas>
+      <canvas id="outCanvas" width="520" height="780"></canvas>
       <div class="btns">
         <button type="button" id="saveBtn" class="dark">SAVE PNG</button>
         <button type="button" id="printBtn">PRINT</button>
@@ -413,6 +417,21 @@
       statusEl.textContent = msg;
     }
 
+    function hasRealVideoFrame() {
+      if (!video.videoWidth || !video.videoHeight || video.readyState < 2) return false;
+      const probe = document.createElement("canvas");
+      probe.width = 32;
+      probe.height = 24;
+      const pctx = probe.getContext("2d");
+      pctx.drawImage(video, 0, 0, 32, 24);
+      const px = pctx.getImageData(0, 0, 32, 24).data;
+      let sum = 0;
+      for (let i = 0; i < px.length; i += 4) {
+        sum += px[i] + px[i + 1] + px[i + 2];
+      }
+      return (sum / (32 * 24 * 3)) > 4;
+    }
+
     async function openRealCam() {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
         showStudio("Camera not supported here. Switched to Studio Pose.");
@@ -423,38 +442,26 @@
         stream = null;
       }
       try {
-        statusEl.textContent = "Opening camera...";
-        try {
-          stream = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: { ideal: facing } },
-            audio: false
-          });
-        } catch (_) {
-          stream = await navigator.mediaDevices.getUserMedia({
-            video: true,
-            audio: false
-          });
-        }
-
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: facing } },
+          audio: false
+        });
         video.srcObject = stream;
+        await video.play();
         studio.style.display = "none";
         video.style.display = "block";
         syncClasses();
-        await video.play();
+        statusEl.textContent = "Checking camera feed...";
 
-        for (let i = 0; i < 12; i++) {
-          if (video.videoWidth > 0 && video.videoHeight > 0) break;
-          await sleep(150);
-        }
-
-        if (!video.videoWidth || !video.videoHeight) {
-          showStudio("Camera feed unavailable — switched to Studio Pose.");
+        await sleep(1400);
+        if (!hasRealVideoFrame()) {
+          showStudio("Camera showed a black screen — switched to Studio Pose so you can still shoot.");
           return;
         }
         useCam = true;
         statusEl.textContent = "Camera is live!";
       } catch (e) {
-        showStudio("Camera blocked or busy — switched to Studio Pose.");
+        showStudio("Camera blocked/unavailable — switched to Studio Pose.");
       }
     }
 
@@ -464,7 +471,7 @@
       c.height = 360;
       const ctx = c.getContext("2d");
 
-      if (useCam && video.videoWidth > 0 && video.videoHeight > 0) {
+      if (useCam && hasRealVideoFrame()) {
         const vw = video.videoWidth;
         const vh = video.videoHeight;
         ctx.save();
@@ -494,23 +501,6 @@
       return c;
     }
 
-    function drawCover(ctx, srcCanvas, dx, dy, dw, dh) {
-      const sw0 = srcCanvas.width;
-      const sh0 = srcCanvas.height;
-      if (!sw0 || !sh0) return;
-      const ir = sw0 / sh0;
-      const dr = dw / dh;
-      let sx = 0, sy = 0, sw = sw0, sh = sh0;
-      if (ir > dr) {
-        sw = sh0 * dr;
-        sx = (sw0 - sw) / 2;
-      } else {
-        sh = sw0 / dr;
-        sy = (sh0 - sh) / 2;
-      }
-      ctx.drawImage(srcCanvas, sx, sy, sw, sh, dx, dy, dw, dh);
-    }
-
     function drawOut() {
       octx.fillStyle = bgColor.value || "#ffffff";
       octx.fillRect(0, 0, outCanvas.width, outCanvas.height);
@@ -538,7 +528,7 @@
           octx.fillStyle = "rgba(0,0,0,0.06)";
           octx.fillRect(sx, y, sw, ph);
           if (photos[pIdx]) {
-            drawCover(octx, photos[pIdx], sx, y, sw, ph);
+            octx.drawImage(photos[pIdx], sx, y, sw, ph);
           }
           octx.fillStyle = "#151515";
           octx.font = "700 13px sans-serif";
@@ -547,17 +537,15 @@
         }
       });
 
-      const fy = topY + 4 * ph + 3 * gap + 32;
+      const fy = topY + 4 * ph + 3 * gap + 30;
       const note = noteText.value.trim();
       octx.fillStyle = "#151515";
+      octx.font = "700 15px monospace";
       octx.textAlign = "center";
-      if (note) {
-        octx.font = "800 18px monospace";
-        octx.fillText(note, outCanvas.width / 2, fy);
-      }
+      if (note) octx.fillText(note, outCanvas.width / 2, fy);
 
       octx.font = "600 12px monospace";
-      octx.fillText("DEMA.STAR • ★ 8 POSES • 2 STRIPS ★", outCanvas.width / 2, fy + (note ? 24 : 6));
+      octx.fillText("DEMA.STAR • ★ 8 POSES • 2 STRIPS ★", outCanvas.width / 2, fy + (note ? 22 : 6));
     }
 
     camBtn.onclick = () => openRealCam();
