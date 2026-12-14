@@ -3,78 +3,245 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>DEMA.STAR — 8-Shot Studio</title>
+  <title>DEMA.STAR — Photobooth</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f5f4f0;
-      color: #161616;
+      font-family: "Courier New", Courier, monospace, sans-serif;
+      background-color: #f3f2ee;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(21,21,21,0.08) 1.5px, transparent 1.5px),
+        radial-gradient(circle at 86% 24%, rgba(21,21,21,0.08) 1.5px, transparent 1.5px),
+        radial-gradient(circle at 22% 78%, rgba(21,21,21,0.07) 1.5px, transparent 1.5px),
+        radial-gradient(circle at 78% 82%, rgba(21,21,21,0.08) 1.5px, transparent 1.5px);
+      background-size: 180px 180px;
+      color: #151515;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 18px 14px 36px;
+      padding: 20px 14px 40px;
+      position: relative;
+      overflow-x: hidden;
     }
-    header {
+    .page-stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .page-star {
+      position: absolute;
+      color: #151515;
+      user-select: none;
+      line-height: 1;
+    }
+    .topbar, .booth-layout, footer {
+      position: relative;
+      z-index: 1;
+    }
+    .topbar {
       width: 100%;
-      max-width: 980px;
+      max-width: 1040px;
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      border-bottom: 1px solid #dcdad2;
-      padding-bottom: 12px;
+      align-items: center;
+      padding-bottom: 14px;
       margin-bottom: 20px;
+      border-bottom: 1.5px solid #151515;
     }
     .brand {
-      font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-    }
-    .tagline {
-      font-size: 0.85rem;
-      color: #666;
-    }
-    .workspace {
-      width: 100%;
-      max-width: 980px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 22px;
-      align-items: start;
-    }
-    @media (max-width: 820px) {
-      .workspace { grid-template-columns: 1fr; }
-    }
-    .panel {
-      background: #fff;
-      border: 1px solid #dcdad2;
-      border-radius: 12px;
-      padding: 16px;
-    }
-    .viewfinder {
-      position: relative;
-      width: 100%;
-      max-width: 460px;
-      margin: 0 auto;
-      aspect-ratio: 3 / 4;
-      min-height: 440px;
-      background: #121212;
-      border-radius: 12px;
-      overflow: hidden;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
       display: flex;
       align-items: center;
-      justify-content: center;
+      gap: 8px;
+    }
+    .top-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border: 1.5px solid #151515;
+      border-radius: 999px;
+      background: #fff;
+    }
+    .booth-layout {
+      width: 100%;
+      max-width: 1040px;
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 880px) {
+      .booth-layout { grid-template-columns: 1fr; }
+    }
+    .left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      padding-top: 4px;
+    }
+    .hero-star {
+      font-size: 2.3rem;
+      line-height: 1;
+      color: #151515;
+      width: fit-content;
+    }
+    .big-specs {
+      font-size: 2.45rem;
+      line-height: 1.02;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .sub-desc {
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: #444;
+      max-width: 390px;
+    }
+    .option-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .option-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #555;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      height: 34px;
+      padding: 0 12px;
+      border: 1.5px solid #151515;
+      background: #fff;
+      color: #151515;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    .chip.active {
+      background: #151515;
+      color: #fff;
+    }
+    .mini-inputs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .mini-box {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    input[type="text"], input[type="color"] {
+      width: 100%;
+      height: 36px;
+      border: 1.5px solid #151515;
+      border-radius: 4px;
+      background: #fff;
+      color: #151515;
+      font-family: inherit;
+      font-size: 0.85rem;
+      padding: 0 8px;
+    }
+    input[type="color"] {
+      padding: 2px;
+      cursor: pointer;
+    }
+    .start-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .start-btn {
+      height: 46px;
+      padding: 0 22px;
+      border: 2px solid #151515;
+      background: #151515;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    .ghost-btn {
+      height: 46px;
+      padding: 0 14px;
+      border: 1.5px solid #151515;
+      background: #fff;
+      color: #151515;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .status-line {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #222;
+      min-height: 20px;
+    }
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+    .scalloped-frame {
+      width: 100%;
+      max-width: 470px;
+      background: #fff;
+      border: 2px solid #151515;
+      padding: 16px;
+      box-shadow: 7px 7px 0 #151515;
+      position: relative;
+    }
+    .scalloped-frame::before {
+      content: "✦ ★ ✦ ★ ✦ ★ ✦ ★ ✦ ★ ✦";
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #f3f2ee;
+      padding: 0 10px;
+      font-size: 0.72rem;
+      letter-spacing: 6px;
+      white-space: nowrap;
+      color: #151515;
+      font-weight: 700;
+    }
+    .inner-border {
+      border: 2px dashed #151515;
+      padding: 10px;
+    }
+    .cam-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3.45;
+      background: #111;
+      overflow: hidden;
       touch-action: none;
     }
-    @media (max-width: 600px) {
-      .viewfinder {
-        max-width: 100%;
-        aspect-ratio: 3 / 4.2;
-        min-height: 460px;
-      }
-    }
-    .zoom-wrap {
+    .zoom-layer {
       width: 100%;
       height: 100%;
       transform-origin: center center;
@@ -88,297 +255,431 @@
     }
     .mirrored { transform: scaleX(-1); }
     .normal { transform: none; }
-    .bw { filter: grayscale(100%) contrast(1.12); }
+    .bw { filter: grayscale(100%) contrast(1.15); }
     .natural { filter: none; }
-    .zoom-badge {
+    .zoom-tag {
       position: absolute;
-      top: 10px;
-      right: 10px;
-      background: rgba(0, 0, 0, 0.58);
+      top: 8px;
+      right: 8px;
+      background: rgba(21, 21, 21, 0.72);
       color: #fff;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 4px 9px;
-      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 3px;
       z-index: 2;
       pointer-events: none;
     }
-    .countdown {
+    .count-overlay {
       position: absolute;
       inset: 0;
       display: none;
       align-items: center;
       justify-content: center;
-      font-size: 5.5rem;
-      font-weight: 700;
+      background: rgba(0, 0, 0, 0.35);
       color: #fff;
-      background: rgba(0, 0, 0, 0.36);
+      font-size: 5rem;
+      font-weight: 900;
       z-index: 4;
     }
-    .developing-screen {
+    .dev-overlay {
       position: absolute;
       inset: 0;
       display: none;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      background: rgba(16, 16, 16, 0.88);
-      color: #fff;
+      background: rgba(255, 255, 255, 0.95);
+      color: #151515;
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: 0.25em;
       z-index: 5;
-      letter-spacing: 0.22em;
-      font-weight: 700;
-      font-size: 1.25rem;
     }
-    .flash {
+    .flash-overlay {
       position: absolute;
       inset: 0;
       background: #fff;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.15s ease;
+      transition: opacity 0.14s ease;
       z-index: 6;
     }
-    .controls {
-      margin-top: 14px;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+    .frame-caption {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      min-height: 20px;
     }
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      font-size: 0.82rem;
-      color: #666;
-    }
-    select, input[type="text"], input[type="color"] {
+    .result-card {
       width: 100%;
-      height: 38px;
-      border: 1px solid #dcdad2;
-      border-radius: 8px;
-      padding: 0 8px;
-      font-size: 0.9rem;
-      color: #161616;
+      max-width: 470px;
       background: #fff;
-    }
-    input[type="color"] {
-      padding: 2px;
-      cursor: pointer;
-    }
-    .actions {
-      margin-top: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    button {
-      height: 42px;
-      padding: 0 15px;
-      border-radius: 8px;
-      border: 1px solid #161616;
-      background: #161616;
-      color: #fff;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-    }
-    button.secondary {
-      background: #fff;
-      color: #161616;
-      border-color: #dcdad2;
-    }
-    button:disabled {
-      opacity: 0.45;
-    }
-    .strip-box {
+      border: 2px solid #151515;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 12px;
     }
-    canvas#stripCanvas {
-      max-width: 270px;
+    canvas#resultCanvas {
       width: 100%;
+      max-width: 390px;
       height: auto;
-      border: 1px solid #dcdad2;
+      border: 1px solid #ddd;
       background: #fff;
     }
-    .status {
-      margin-top: 10px;
-      font-size: 0.85rem;
-      color: #444;
-      min-height: 22px;
-      text-align: center;
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
     }
     footer {
-      margin-top: 26px;
-      font-size: 0.82rem;
-      color: #666;
+      margin-top: 28px;
+      font-size: 0.78rem;
+      color: #555;
     }
     @media print {
       body * { visibility: hidden; }
-      #stripCanvas, #stripCanvas * { visibility: visible; }
-      #stripCanvas {
+      #resultCanvas, #resultCanvas * { visibility: visible; }
+      #resultCanvas {
         position: fixed;
         left: 50%;
-        top: 10px;
+        top: 12px;
         transform: translateX(-50%);
-        max-height: 95vh;
+        max-height: 94vh;
         width: auto;
       }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">DEMA.STAR</div>
-    <div class="tagline">8-Pose Analog Strip Booth</div>
+  <div class="page-stars" aria-hidden="true">
+    <span class="page-star" style="top: 14%; left: 7%; font-size: 14px; opacity: 0.45;">★</span>
+    <span class="page-star" style="top: 22%; right: 8%; font-size: 18px; opacity: 0.35;">✦</span>
+    <span class="page-star" style="top: 48%; left: 4%; font-size: 12px; opacity: 0.35;">✦</span>
+    <span class="page-star" style="top: 62%; right: 6%; font-size: 15px; opacity: 0.45;">★</span>
+    <span class="page-star" style="top: 84%; left: 11%; font-size: 16px; opacity: 0.4;">★</span>
+    <span class="page-star" style="top: 88%; right: 12%; font-size: 13px; opacity: 0.35;">✦</span>
+  </div>
+
+  <header class="topbar">
+    <div class="brand"><span>★</span><span>DEMA.STAR</span></div>
+    <div class="top-pill">8 POSES • 1 SONG • 2 STRIPS</div>
   </header>
 
-  <main class="workspace">
-    <section class="panel">
-      <div id="viewfinder" class="viewfinder">
-        <span id="zoomBadge" class="zoom-badge">1.0x</span>
-        <div id="zoomWrap" class="zoom-wrap">
-          <video id="video" playsinline autoplay muted></video>
-          <canvas id="studioCanvas" class="stage mirrored" style="display:none;"></canvas>
+  <main class="booth-layout">
+    <section class="left-col">
+      <div class="hero-star" aria-hidden="true">★</div>
+      <div class="big-specs">
+        8 POSES<br />
+        1 SONG<br />
+        2 STRIPS
+      </div>
+      <p class="sub-desc">
+        Step into DEMA.STAR — strike 8 poses with background music, watch your strip develop, and save your twin strips.
+      </p>
+
+      <div class="option-group">
+        <div class="option-label">Camera</div>
+        <div class="chip-row" id="cameraChips">
+          <button type="button" class="chip active" data-cam="user">Front</button>
+          <button type="button" class="chip" data-cam="environment">Back</button>
+          <button type="button" class="chip" id="studioChip">Studio Pose</button>
         </div>
-        <div id="countdown" class="countdown">3</div>
-        <div id="developingScreen" class="developing-screen">
-          <span>DEVELOPING...</span>
-        </div>
-        <div id="flash" class="flash"></div>
       </div>
 
-      <div class="controls">
-        <label class="field">
-          Filter Mode
-          <select id="filterSelect">
-            <option value="bw">B&amp;W Film</option>
-            <option value="natural">Natural Color</option>
-          </select>
-        </label>
+      <div class="option-group">
+        <div class="option-label">Filter</div>
+        <div class="chip-row" id="filterChips">
+          <button type="button" class="chip active" data-filter="bw">B&amp;W</button>
+          <button type="button" class="chip" data-filter="natural">Color</button>
+        </div>
+      </div>
 
-        <label class="field">
-          Shots Count
-          <select id="shotsSelect">
-            <option value="4">4 Shots</option>
-            <option value="6">6 Shots</option>
-            <option value="8" selected>8 Shots</option>
-          </select>
-        </label>
-
-        <label class="field">
-          Camera
-          <select id="cameraSelect">
-            <option value="user" selected>Front Camera</option>
-            <option value="environment">Back Camera</option>
-          </select>
-        </label>
-
-        <label class="field">
-          Frame Color
+      <div class="mini-inputs">
+        <label class="mini-box">
+          <span class="option-label">Frame Color</span>
           <input id="colorInput" type="color" value="#ffffff" />
         </label>
-
-        <label class="field">
-          Sticker Accent
-          <select id="stickerSelect">
-            <option value="none">No Sticker</option>
-            <option value="heart" selected>Heart ♡</option>
-            <option value="sparkle">Sparkle ✦</option>
-            <option value="star">Star ★</option>
-          </select>
-        </label>
-
-        <label class="field">
-          Bottom Caption
-          <input id="captionInput" type="text" maxlength="30" placeholder="Write a note..." />
+        <label class="mini-box">
+          <span class="option-label">Note</span>
+          <input id="captionInput" type="text" maxlength="26" placeholder="DEMA.STAR moments..." />
         </label>
       </div>
 
-      <div class="actions">
-        <button id="snapBtn" type="button">Start 8-Pose Session</button>
-        <button id="musicBtn" class="secondary" type="button">Music: On</button>
-        <button id="resetZoomBtn" class="secondary" type="button">Reset Zoom</button>
-        <button id="resetBtn" class="secondary" type="button">Reset</button>
-        <button id="studioBtn" class="secondary" type="button">Use Studio Pose</button>
+      <div class="start-row">
+        <button id="startBtn" class="start-btn" type="button">START ▶</button>
+        <button id="musicBtn" class="ghost-btn" type="button">♪ Music: On</button>
+        <button id="zoomResetBtn" class="ghost-btn" type="button">1.0x</button>
+        <button id="clearBtn" class="ghost-btn" type="button">Clear</button>
       </div>
-      <div id="status" class="status">Ready. Pinch camera with two fingers to zoom.</div>
+
+      <div id="statusLine" class="status-line">Ready. Pinch camera with two fingers to zoom.</div>
     </section>
 
-    <section class="panel strip-box">
-      <canvas id="stripCanvas" width="275" height="1700"></canvas>
-      <div class="actions">
-        <button id="saveBtn" type="button">Save PNG</button>
-        <button id="printBtn" class="secondary" type="button">Print Strip</button>
+    <section class="right-col">
+      <div class="scalloped-frame">
+        <div class="inner-border">
+          <div id="camBox" class="cam-box">
+            <span id="zoomTag" class="zoom-tag">1.0x</span>
+            <div id="zoomLayer" class="zoom-layer">
+              <video id="video" playsinline autoplay muted></video>
+              <canvas id="studioCanvas" class="stage mirrored" style="display:none;"></canvas>
+            </div>
+            <div id="countOverlay" class="count-overlay">3</div>
+            <div id="devOverlay" class="dev-overlay">DEVELOPING...</div>
+            <div id="flashOverlay" class="flash-overlay"></div>
+          </div>
+          <div id="frameCaption" class="frame-caption">★ DEMA.STAR ★</div>
+        </div>
+      </div>
+
+      <div class="result-card">
+        <canvas id="resultCanvas" width="540" height="820"></canvas>
+        <div class="result-actions">
+          <button id="saveBtn" class="start-btn" type="button">SAVE PNG</button>
+          <button id="printBtn" class="ghost-btn" type="button">PRINT</button>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>DEMA.STAR • Dema.dagash.2026</footer>
+  <footer>★ DEMA.STAR • Dema.dagash.2026 ★</footer>
 
   <script>
-    const viewfinderEl = document.getElementById("viewfinder");
-    const zoomWrap = document.getElementById("zoomWrap");
-    const zoomBadge = document.getElementById("zoomBadge");
+    const camBox = document.getElementById("camBox");
+    const zoomLayer = document.getElementById("zoomLayer");
+    const zoomTag = document.getElementById("zoomTag");
     const video = document.getElementById("video");
     const studioCanvas = document.getElementById("studioCanvas");
-    const countdownEl = document.getElementById("countdown");
-    const developingScreen = document.getElementById("developingScreen");
-    const flashEl = document.getElementById("flash");
-    const filterSelect = document.getElementById("filterSelect");
-    const shotsSelect = document.getElementById("shotsSelect");
-    const cameraSelect = document.getElementById("cameraSelect");
+    const countOverlay = document.getElementById("countOverlay");
+    const devOverlay = document.getElementById("devOverlay");
+    const flashOverlay = document.getElementById("flashOverlay");
+    const frameCaption = document.getElementById("frameCaption");
     const colorInput = document.getElementById("colorInput");
-    const stickerSelect = document.getElementById("stickerSelect");
     const captionInput = document.getElementById("captionInput");
-    const snapBtn = document.getElementById("snapBtn");
+    const startBtn = document.getElementById("startBtn");
     const musicBtn = document.getElementById("musicBtn");
-    const resetZoomBtn = document.getElementById("resetZoomBtn");
-    const resetBtn = document.getElementById("resetBtn");
-    const studioBtn = document.getElementById("studioBtn");
+    const zoomResetBtn = document.getElementById("zoomResetBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const studioChip = document.getElementById("studioChip");
     const saveBtn = document.getElementById("saveBtn");
     const printBtn = document.getElementById("printBtn");
-    const stripCanvas = document.getElementById("stripCanvas");
-    const statusEl = document.getElementById("status");
-    const sctx = stripCanvas.getContext("2d");
+    const resultCanvas = document.getElementById("resultCanvas");
+    const statusLine = document.getElementById("statusLine");
+    const rctx = resultCanvas.getContext("2d");
 
-    let shots = [];
+    const posePrompts = [
+      "AND TWICE SHY",
+      "I KEEP MY DISTANCE",
+      "BUT I STILL CATCH YOUR EYE",
+      "DO U RECOGNIZE ME",
+      "WELL ITS BEEN YR",
+      "IT DOESNT SURPRISE ME",
+      "STARLIGHT POSE",
+      "DEMA.STAR NIGHT"
+    ];
+
+    let selectedCam = "user";
+    let selectedFilter = "bw";
     let studioMode = false;
     let running = false;
-    let musicEnabled = true;
+    let musicOn = true;
     let stream = null;
     let rafId = null;
-    let tickNum = 0;
+    let tick = 0;
+    let poses = [];
 
-    let zoomLevel = 1;
-    let pinchStartDist = 0;
-    let pinchStartZoom = 1;
+    let zoom = 1;
+    let startPinchDist = 0;
+    let startPinchZoom = 1;
 
     let audioCtx = null;
-    let musicTimer = null;
-    let noteIndex = 0;
-    const melodyNotes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 698.46];
+    let songTimer = null;
+    let noteStep = 0;
+    const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 659.25, 587.33, 880.0];
 
-    function sleep(ms) {
-      return new Promise(resolve => setTimeout(resolve, ms));
+    function wait(ms) {
+      return new Promise(r => setTimeout(r, ms));
     }
 
-    function playSoftNote(freq) {
-      if (!musicEnabled) return;
+    function playTone(freq) {
+      if (!musicOn) return;
       try {
         if (!audioCtx) {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          audioCtx = new AudioContextClass();
+          const AC = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AC();
         }
-        if (audioCtx.state === "suspended") {
-          audioCtx.resume();
-        }
+        if (audioCtx.state === "suspended") audioCtx.resume();
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = "triangle";
         osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.001, audioCtx.currentTime
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 0.34);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.36);
+      } catch (e) {}
+    }
+
+    function startSong() {
+      stopSong();
+      if (!musicOn) return;
+      noteStep = 0;
+      playTone(notes[noteStep % notes.length]);
+      noteStep++;
+      songTimer = setInterval(() => {
+        if (!running || !musicOn) {
+          stopSong();
+          return;
+        }
+        playTone(notes[noteStep % notes.length]);
+        noteStep++;
+      }, 400);
+    }
+
+    function stopSong() {
+      if (songTimer) {
+        clearInterval(songTimer);
+        songTimer = null;
+      }
+    }
+
+    musicBtn.addEventListener("click", () => {
+      musicOn = !musicOn;
+      musicBtn.textContent = musicOn ? "♪ Music: On" : "♪ Music: Off";
+      if (!musicOn) stopSong();
+      else if (running) startSong();
+    });
+
+    function applyZoom(val) {
+      zoom = Math.min(3, Math.max(0.7, Number(val.toFixed(2))));
+      zoomLayer.style.transform = `scale(${zoom})`;
+      zoomTag.textContent = `${zoom.toFixed(1)}x`;
+    }
+
+    function touchDist(t) {
+      return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+    }
+
+    camBox.addEventListener("touchstart", (e) => {
+      if (e.touches.length === 2) {
+        e.preventDefault();
+        startPinchDist = touchDist(e.touches);
+        startPinchZoom = zoom;
+      }
+    }, { passive: false });
+
+    camBox.addEventListener("touchmove", (e) => {
+      if (e.touches.length === 2 && startPinchDist > 0) {
+        e.preventDefault();
+        applyZoom(startPinchZoom * (touchDist(e.touches) / startPinchDist));
+      }
+    }, { passive: false });
+
+    camBox.addEventListener("touchend", (e) => {
+      if (e.touches.length < 2) startPinchDist = 0;
+    });
+
+    camBox.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      applyZoom(zoom + (e.deltaY < 0 ? 0.1 : -0.1));
+    }, { passive: false });
+
+    zoomResetBtn.addEventListener("click", () => applyZoom(1));
+
+    function updateMediaClasses() {
+      const mirrorClass = selectedCam === "user" ? "mirrored" : "normal";
+      const filterClass = selectedFilter === "bw" ? "bw" : "natural";
+      video.className = `${mirrorClass} ${filterClass}`;
+      studioCanvas.className = `stage ${mirrorClass} ${filterClass}`;
+    }
+
+    function stopCamStream() {
+      if (stream) {
+        stream.getTracks().forEach(t => t.stop());
+        stream = null;
+      }
+      video.srcObject = null;
+    }
+
+    function drawStudioPose(ctx, w, h, idx) {
+      ctx.fillStyle = "#eae8e2";
+      ctx.fillRect(0, 0, w, h);
+      const sway = Math.sin(tick * 0.08 + idx) * 14;
+      ctx.fillStyle = "#181818";
+      ctx.beginPath();
+      ctx.arc(w * 0.5 + sway * 0.4, h * 0.34, Math.min(w, h) * 0.14, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.roundRect(w * 0.28 + sway * 0.25, h * 0.51, w * 0.44, h * 0.34, 38);
+      ctx.fill();
+      ctx.fillStyle = "#555";
+      ctx.font = "700 18px monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("★ DEMA.STAR STUDIO ★", w * 0.5, h * 0.93);
+    }
+
+    function enableStudio() {
+      stopCamStream();
+      studioMode = true;
+      studioChip.classList.add("active");
+      updateMediaClasses();
+      video.style.display = "none";
+      studioCanvas.style.display = "block";
+      studioCanvas.width = 600;
+      studioCanvas.height = 750;
+      const sctx = studioCanvas.getContext("2d");
+      if (rafId) cancelAnimationFrame(rafId);
+      const loop = () => {
+        if (!studioMode) return;
+        tick++;
+        drawStudioPose(sctx, studioCanvas.width, studioCanvas.height, 0);
+        rafId = requestAnimationFrame(loop);
+      };
+      loop();
+      statusLine.textContent = "Studio pose mode active.";
+    }
+
+    async function initCamera() {
+      studioMode = false;
+      studioChip.classList.remove("active");
+      updateMediaClasses();
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        enableStudio();
+        return;
+      }
+      stopCamStream();
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: selectedCam }, width: { ideal: 960 }, height: { ideal: 1200 } },
+          audio: false
+        });
+        video.srcObject = stream;
+        studioCanvas.style.display = "none";
+        video.style.display = "block";
+        statusLine.textContent = selectedCam === "user" ? "Front camera ready." : "Back camera ready.";
+      } catch (e) {
+        enableStudio();
+      }
+    }
+
+    function drawZoomedCover(ctx, src, sw, sh, dw, dh, z) {
+      const scale = Math.max(dw / sw, dh / sh) * z;
+      const w = sw * scale;
+      const h = sh * scale;
+      const x = (dw - w) / 2;
+      const y = (dh - h) / 2;
+      ctx.fillStyle = "#111";
+      ctx.fillRect(0, 0, dw, dh);
+      ctx.drawImage(src, x, y, w, h);
+    }
+
+    function snapPose(idx) {
+      const c = document.crea
