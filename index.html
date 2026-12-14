@@ -7,124 +7,144 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(155deg, #fff6f8 0%, #f5f9ff 52%, #fffaf0 100%);
-      color: #232028;
+      font-family: "Courier New", Courier, monospace, sans-serif;
+      background: #f3f2ee;
+      color: #151515;
       min-height: 100vh;
-      padding: 20px 14px 44px;
+      padding: 18px 14px 40px;
     }
-    .app {
-      max-width: 480px;
+    .wrap {
+      max-width: 960px;
       margin: 0 auto;
-      background: #ffffff;
-      border-radius: 24px;
-      padding: 18px;
-      box-shadow: 0 14px 32px rgba(35, 32, 40, 0.08);
-      border: 1.5px solid #f2dce4;
     }
-    .top {
+    header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1.5px dashed #f0d7e0;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid #151515;
     }
-    .logo {
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      font-size: 1.08rem;
-      color: #d95d84;
-    }
-    .badge {
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #e8f6fa;
-      color: #2b6777;
-    }
-    h2 {
+    .brand {
       font-size: 1.25rem;
-      font-weight: 900;
-      text-align: center;
-      margin-bottom: 6px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
     }
-    .sub {
-      text-align: center;
-      font-size: 0.83rem;
-      color: #676270;
+    .pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border: 1.5px solid #151515;
+      border-radius: 999px;
+      background: #fff;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: #fff;
+      border: 2px solid #151515;
+      padding: 16px;
+      box-shadow: 5px 5px 0 #151515;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: 2rem;
+      line-height: 1.1;
+      font-weight: 900;
+      margin: 8px 0 10px;
+    }
+    .desc {
+      font-size: 0.86rem;
+      color: #444;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+    .label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    .group {
       margin-bottom: 14px;
     }
-    .row {
+    .btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    button {
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border: 2px solid #151515;
+      background: #fff;
+      color: #151515;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button.dark, button.selected {
+      background: #151515;
+      color: #fff;
+    }
+    .two {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 12px;
-    }
-    .box {
-      background: #fff9fb;
-      border: 1.5px solid #f4e1e8;
-      border-radius: 14px;
-      padding: 10px;
-    }
-    .box label {
-      display: block;
-      font-size: 0.7rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: #7d6770;
-      margin-bottom: 5px;
-    }
-    select, input[type="text"] {
-      width: 100%;
-      height: 36px;
-      border-radius: 10px;
-      border: 1.5px solid #ebd2dc;
-      background: #fff;
-      padding: 0 10px;
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: #232028;
-    }
-    .swatches {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
       margin-bottom: 14px;
     }
-    .swatch {
-      height: 34px;
-      border-radius: 11px;
-      border: 2px solid rgba(0, 0, 0, 0.08);
-      cursor: pointer;
+    input[type="text"], input[type="color"] {
+      width: 100%;
+      height: 38px;
+      border: 1.5px solid #151515;
+      border-radius: 5px;
+      padding: 0 8px;
+      font-family: inherit;
+      background: #fff;
     }
-    .swatch.active {
-      border-color: #232028;
-      transform: scale(1.05);
+    input[type="color"] { padding: 2px; }
+    .status {
+      margin-top: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      min-height: 22px;
     }
-    .stage-wrap {
+    .stars-top {
+      text-align: center;
+      font-size: 0.85rem;
+      letter-spacing: 5px;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    .dashed {
+      border: 2px dashed #151515;
+      padding: 8px;
+    }
+    .screen {
       position: relative;
       width: 100%;
       aspect-ratio: 4 / 3;
-      border-radius: 18px;
+      background: #eceae3;
       overflow: hidden;
-      border: 1.5px solid #ebd2dc;
-      background: #fff7fa;
-      margin-bottom: 10px;
     }
-    video, canvas#stageCanvas {
+    video, canvas.live {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
     .mirror { transform: scaleX(-1); }
-    .tone-blush { filter: brightness(1.04) contrast(1.02) saturate(1.08); }
-    .tone-sky { filter: brightness(1.03) contrast(1.03) saturate(1.05); }
-    .tone-peach { filter: brightness(1.05) contrast(1.01) saturate(1.1); }
-    .count-pop {
+    .bw { filter: grayscale(100%) contrast(1.15); }
+    .count {
       position: absolute;
       inset: 0;
       display: none;
@@ -132,550 +152,509 @@
       justify-content: center;
       font-size: 4rem;
       font-weight: 900;
-      color: #ffffff;
-      text-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
-      background: rgba(217, 93, 132, 0.22);
+      color: #fff;
+      background: rgba(0, 0, 0, 0.45);
       z-index: 3;
     }
-    .status {
-      text-align: center;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: #2b6777;
-      margin-bottom: 12px;
-      min-height: 18px;
-    }
-    .btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-      margin-bottom: 16px;
-    }
-    button {
-      padding: 10px 14px;
-      border-radius: 12px;
-      border: none;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-    .btn-pink {
-      background: #e56b92;
-      color: #ffffff;
-    }
-    .btn-blue {
-      background: #e4f4f9;
-      color: #255969;
-    }
-    .btn-cream {
-      background: #fff3db;
-      color: #6d5324;
-    }
-    button:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-    .section {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1.5px dashed #f0d7e0;
-    }
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin: 10px 0 14px;
-    }
-    .thumb {
-      position: relative;
-      aspect-ratio: 4 / 3;
-      border-radius: 11px;
-      overflow: hidden;
-      border: 2px solid transparent;
-      cursor: pointer;
-      background: #fff7fa;
-    }
-    .thumb.picked {
-      border-color: #e56b92;
-      box-shadow: 0 0 0 2px #fde4ec;
-    }
-    .thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .thumb span {
+    .dev {
       position: absolute;
-      top: 4px;
-      left: 4px;
-      font-size: 0.66rem;
-      font-weight: 800;
-      background: rgba(35, 32, 40, 0.78);
-      color: #fff;
-      padding: 1px 6px;
-      border-radius: 999px;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 900;
+      letter-spacing: 0.2em;
+      color: #151515;
+      background: rgba(255, 255, 255, 0.95);
+      z-index: 4;
     }
-    .strip-area {
+    .flash {
+      position: absolute;
+      inset: 0;
+      background: #fff;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.12s;
+      z-index: 5;
+    }
+    .cap {
+      text-align: center;
+      font-weight: 800;
+      margin-top: 8px;
+      font-size: 0.85rem;
+    }
+    .out-box {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 12px;
     }
-    canvas#stripOut {
+    canvas#outCanvas {
       width: 100%;
-      max-width: 270px;
+      max-width: 420px;
       height: auto;
-      border-radius: 14px;
-      box-shadow: 0 10px 24px rgba(35, 32, 40, 0.1);
+      border: 1.5px solid #151515;
+      background: #fff;
     }
-    .foot {
+    footer {
       text-align: center;
-      margin-top: 18px;
-      font-size: 0.74rem;
-      color: #7c727a;
-      font-weight: 700;
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: #555;
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="top">
-      <div class="logo">★ MELAIA.STAR</div>
-      <div class="badge">✦ DEMA.STAR</div>
-    </div>
+  <div class="wrap">
+    <header>
+      <div class="brand">★ MELAIA.STAR</div>
+      <div class="pill">8 POSES • 2 STRIPS</div>
+    </header>
 
-    <h2>MELAIA.STAR Booth</h2>
-    <p class="sub">Snap multiple shots and pick your favorites for your strip.</p>
+    <div class="layout">
+      <div class="card">
+        <div>★</div>
+        <h1>8 POSES<br />1 SONG<br />2 STRIPS</h1>
+        <p class="desc">MELAIA.STAR photobooth — take 8 shots and save your twin strips.</p>
 
-    <div class="row">
-      <div class="box">
-        <label for="shotCount">Shots</label>
-        <select id="shotCount">
-          <option value="6">6 Shots</option>
-          <option value="8" selected>8 Shots</option>
-          <option value="10">10 Shots</option>
-        </select>
+        <div class="group">
+          <span class="label">Camera</span>
+          <div class="btns">
+            <button type="button" id="camBtn" class="dark">OPEN CAMERA</button>
+            <button type="button" id="flipBtn">FRONT / BACK</button>
+            <button type="button" id="studioBtn">STUDIO POSE</button>
+          </div>
+        </div>
+
+        <div class="group">
+          <span class="label">Filter</span>
+          <div class="btns">
+            <button type="button" id="bwBtn" class="selected">B&amp;W</button>
+            <button type="button" id="colBtn">COLOR</button>
+          </div>
+        </div>
+
+        <div class="two">
+          <div>
+            <label class="label" for="bgColor">Frame Color</label>
+            <input type="color" id="bgColor" value="#ffffff" />
+          </div>
+          <div>
+            <label class="label" for="noteText">Note</label>
+            <input type="text" id="noteText" maxlength="25" placeholder="Write note..." />
+          </div>
+        </div>
+
+        <div class="btns">
+          <button type="button" id="startBtn" class="dark">START ▶</button>
+          <button type="button" id="musicBtn">MUSIC: ON</button>
+          <button type="button" id="clearBtn">CLEAR</button>
+        </div>
+
+        <div id="status" class="status">Ready.</div>
       </div>
-      <div class="box">
-        <label for="keepCount">Keep Best</label>
-        <select id="keepCount">
-          <option value="3">3 Photos</option>
-          <option value="4" selected>4 Photos</option>
-        </select>
-      </div>
-    </div>
 
-    <div class="row">
-      <div class="box">
-        <label for="pastelMood">Soft Palette</label>
-        <select id="pastelMood">
-          <option value="blush">Blush &amp; Cream</option>
-          <option value="sky">Sky &amp; Cloud</option>
-          <option value="peach">Peach &amp; Mint</option>
-        </select>
-      </div>
-      <div class="box">
-        <label for="noteInput">Note</label>
-        <input id="noteInput" type="text" maxlength="24" placeholder="Star moments ★" />
-      </div>
-    </div>
-
-    <div class="swatches" id="swatches">
-      <div class="swatch active" data-color="#fff4f7" style="background:#fff4f7;"></div>
-      <div class="swatch" data-color="#f2f8fc" style="background:#f2f8fc;"></div>
-      <div class="swatch" data-color="#fff9eb" style="background:#fff9eb;"></div>
-      <div class="swatch" data-color="#f5f0ff" style="background:#f5f0ff;"></div>
-      <div class="swatch" data-color="#ffffff" style="background:#ffffff;"></div>
-    </div>
-
-    <div class="stage-wrap">
-      <video id="camVideo" playsinline autoplay muted class="mirror tone-blush" style="display:none;"></video>
-      <canvas id="stageCanvas" width="480" height="360" class="tone-blush"></canvas>
-      <div id="countPop" class="count-pop">3</div>
-    </div>
-
-    <div id="status" class="status">Tap Camera On or Start Session.</div>
-
-    <div class="btns">
-      <button type="button" class="btn-blue" id="camBtn">Camera On</button>
-      <button type="button" class="btn-blue" id="flipBtn">Flip Cam</button>
-      <button type="button" class="btn-pink" id="startBtn">Start Session ▶</button>
-      <button type="button" class="btn-cream" id="resetBtn">Reset</button>
-    </div>
-
-    <div class="section">
-      <h2>Pick Your Favorites (<span id="pickedNum">0</span>/<span id="targetNum">4</span>)</h2>
-      <p class="sub">Tap any photo to pick or swap it.</p>
-      <div id="gallery" class="gallery"></div>
-
-      <div class="strip-area">
-        <canvas id="stripOut" width="380" height="840"></canvas>
-        <button type="button" class="btn-pink" id="downloadBtn">Download Strip PNG</button>
+      <div class="card">
+        <div class="stars-top">✦ ★ ✦ ★ ✦ ★ ✦ ★ ✦</div>
+        <div class="dashed">
+          <div class="screen">
+            <video id="video" playsinline autoplay muted class="mirror bw" style="display:none;"></video>
+            <canvas id="studio" class="live bw"></canvas>
+            <div id="count" class="count">3</div>
+            <div id="dev" class="dev">DEVELOPING...</div>
+            <div id="flash" class="flash"></div>
+          </div>
+          <div id="poseTitle" class="cap">★ MELAIA.STAR ★</div>
+        </div>
       </div>
     </div>
 
-    <div class="foot">★ MELAIA.STAR • DEMA.STAR ★</div>
+    <div class="card out-box">
+      <canvas id="outCanvas" width="520" height="800"></canvas>
+      <div class="btns">
+        <button type="button" id="saveBtn" class="dark">SAVE PNG</button>
+        <button type="button" id="printBtn">PRINT</button>
+      </div>
+    </div>
+
+    <footer>★ MELAIA.STAR • DEMA.STAR • Dema.dagash.2026 ★</footer>
   </div>
 
   <script>
-    const shotCount = document.getElementById("shotCount");
-    const keepCount = document.getElementById("keepCount");
-    const pastelMood = document.getElementById("pastelMood");
-    const noteInput = document.getElementById("noteInput");
-    const camVideo = document.getElementById("camVideo");
-    const stageCanvas = document.getElementById("stageCanvas");
-    const sctx = stageCanvas.getContext("2d");
-    const countPop = document.getElementById("countPop");
-    const statusEl = document.getElementById("status");
     const camBtn = document.getElementById("camBtn");
     const flipBtn = document.getElementById("flipBtn");
+    const studioBtn = document.getElementById("studioBtn");
+    const bwBtn = document.getElementById("bwBtn");
+    const colBtn = document.getElementById("colBtn");
+    const bgColor = document.getElementById("bgColor");
+    const noteText = document.getElementById("noteText");
     const startBtn = document.getElementById("startBtn");
-    const resetBtn = document.getElementById("resetBtn");
-    const gallery = document.getElementById("gallery");
-    const pickedNum = document.getElementById("pickedNum");
-    const targetNum = document.getElementById("targetNum");
-    const stripOut = document.getElementById("stripOut");
-    const octx = stripOut.getContext("2d");
-    const downloadBtn = document.getElementById("downloadBtn");
+    const musicBtn = document.getElementById("musicBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const saveBtn = document.getElementById("saveBtn");
+    const printBtn = document.getElementById("printBtn");
+    const statusEl = document.getElementById("status");
+    const video = document.getElementById("video");
+    const studio = document.getElementById("studio");
+    const countEl = document.getElementById("count");
+    const devEl = document.getElementById("dev");
+    const flashEl = document.getElementById("flash");
+    const poseTitle = document.getElementById("poseTitle");
+    const outCanvas = document.getElementById("outCanvas");
+    const octx = outCanvas.getContext("2d");
 
-    let frameColor = "#fff4f7";
     let facing = "user";
+    let isBW = true;
+    let useCam = false;
     let stream = null;
-    let camActive = false;
-    let tick = 0;
-    let busy = false;
-    let shots = [];
-    let selected = [];
+    let running = false;
+    let musicOn = true;
+    let photos = [];
+    let t = 0;
+    let studioLoopId = null;
 
-    const wait = (ms) => new Promise(r => setTimeout(r, ms));
+    let actx = null;
+    let mTimer = null;
+    let nIdx = 0;
+    const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 698.46];
+    const lines = [
+      "AND TWICE SHY",
+      "I KEEP MY DISTANCE",
+      "BUT I STILL CATCH YOUR EYE",
+      "DO U RECOGNIZE ME",
+      "WELL ITS BEEN YR",
+      "IT DOESNT SURPRISE ME",
+      "STARLIGHT POSE",
+      "MELAIA.STAR NIGHT"
+    ];
 
-    document.querySelectorAll(".swatch").forEach(sw => {
-      sw.onclick = () => {
-        document.querySelectorAll(".swatch").forEach(x => x.classList.remove("active"));
-        sw.classList.add("active");
-        frameColor = sw.dataset.color;
-        renderStrip();
-      };
-    });
+    const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
-    keepCount.onchange = () => {
-      const lim = Number(keepCount.value);
-      targetNum.textContent = String(lim);
-      selected = selected.slice(0, lim);
-      renderGallery();
-      renderStrip();
-    };
-
-    noteInput.oninput = renderStrip;
-
-    function syncFilterClasses() {
-      const t = `tone-${pastelMood.value}`;
-      const m = facing === "user" ? "mirror" : "";
-      camVideo.className = `${m} ${t}`.trim();
-      stageCanvas.className = t;
-    }
-
-    pastelMood.onchange = () => {
-      syncFilterClasses();
-      if (!camActive) paintFallback(0);
-    };
-
-    function paintFallback(seed = 0) {
-      const w = stageCanvas.width;
-      const h = stageCanvas.height;
-      const mode = pastelMood.value;
-
-      if (mode === "sky") {
-        sctx.fillStyle = "#eef7fc";
-        sctx.fillRect(0, 0, w, h);
-        sctx.fillStyle = "#dceefb";
-        sctx.fillRect(0, h * 0.65, w, h * 0.35);
-      } else if (mode === "peach") {
-        sctx.fillStyle = "#fff3eb";
-        sctx.fillRect(0, 0, w, h);
-        sctx.fillStyle = "#e7f7f2";
-        sctx.fillRect(0, h * 0.65, w, h * 0.35);
-      } else {
-        sctx.fillStyle = "#fff2f6";
-        sctx.fillRect(0, 0, w, h);
-        sctx.fillStyle = "#fff9ec";
-        sctx.fillRect(0, h * 0.65, w, h * 0.35);
-      }
-
-      const floatY = Math.sin(tick * 0.06 + seed) * 6;
-      sctx.fillStyle = "#e56b92";
-      sctx.font = "800 20px sans-serif";
-      sctx.textAlign = "center";
-      sctx.fillText("✦ ★ ✦", w * 0.5, h * 0.38 + floatY);
-
-      sctx.fillStyle = "#2b2630";
-      sctx.font = "800 18px sans-serif";
-      sctx.fillText("MELAIA.STAR", w * 0.5, h * 0.50 + floatY * 0.5);
-
-      sctx.fillStyle = "#6e6575";
-      sctx.font = "700 12px sans-serif";
-      sctx.fillText("★ DEMA.STAR ★", w * 0.5, h * 0.58 + floatY * 0.5);
-    }
-
-    setInterval(() => {
-      tick++;
-      if (!busy && !camActive) paintFallback(0);
-    }, 50);
-
-    function hasLiveVideo() {
-      if (!camVideo.videoWidth || !camVideo.videoHeight || camVideo.readyState < 2) return false;
+    function beep(freq) {
+      if (!musicOn) return;
       try {
-        const p = document.createElement("canvas");
-        p.width = 24;
-        p.height = 18;
-        const pctx = p.getContext("2d");
-        pctx.drawImage(camVideo, 0, 0, 24, 18);
-        const data = pctx.getImageData(0, 0, 24, 18).data;
-        let total = 0;
-        for (let i = 0; i < data.length; i += 4) total += data[i] + data[i + 1] + data[i + 2];
-        return (total / (24 * 18 * 3)) > 2;
-      } catch (_) {
-        return camVideo.videoWidth > 0 && camVideo.videoHeight > 0;
+        if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+        if (actx.state === "suspended") actx.resume();
+        const osc = actx.createOscillator();
+        const gain = actx.createGain();
+        osc.type = "triangle";
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.03, actx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0008, actx.currentTime + 0.3);
+        osc.connect(gain);
+        gain.connect(actx.destination);
+        osc.start();
+        osc.stop(actx.currentTime + 0.32);
+      } catch (e) {}
+    }
+
+    function startMusic() {
+      stopMusic();
+      if (!musicOn) return;
+      nIdx = 0;
+      beep(notes[0]);
+      nIdx++;
+      mTimer = setInterval(() => {
+        if (!running || !musicOn) return stopMusic();
+        beep(notes[nIdx % notes.length]);
+        nIdx++;
+      }, 420);
+    }
+
+    function stopMusic() {
+      if (mTimer) {
+        clearInterval(mTimer);
+        mTimer = null;
       }
     }
 
-    async function enableCamera() {
+    function syncClasses() {
+      const f = isBW ? "bw" : "";
+      const m = facing === "user" ? "mirror" : "";
+      video.className = `${m} ${f}`.trim();
+      studio.className = `live ${f}`.trim();
+    }
+
+    function paintStudio(ctx, w, h, idx) {
+      ctx.fillStyle = "#eceae3";
+      ctx.fillRect(0, 0, w, h);
+      const move = Math.sin(t * 0.08 + idx) * 16;
+      ctx.fillStyle = "#161616";
+      ctx.beginPath();
+      ctx.arc(w * 0.5 + move * 0.4, h * 0.34, Math.min(w, h) * 0.14, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.roundRect(w * 0.28 + move * 0.25, h * 0.52, w * 0.44, h * 0.34, 34);
+      ctx.fill();
+      ctx.fillStyle = "#444";
+      ctx.font = "700 16px monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("★ MELAIA.STAR STUDIO ★", w * 0.5, h * 0.93);
+    }
+
+    function showStudio(msg = "Studio pose ready.") {
+      if (stream) {
+        stream.getTracks().forEach(tr => tr.stop());
+        stream = null;
+      }
+      video.srcObject = null;
+      useCam = false;
+      video.style.display = "none";
+      studio.style.display = "block";
+      studio.width = 480;
+      studio.height = 360;
+      const sctx = studio.getContext("2d");
+      if (studioLoopId) clearInterval(studioLoopId);
+      studioLoopId = setInterval(() => {
+        t++;
+        paintStudio(sctx, studio.width, studio.height, 0);
+      }, 40);
+      statusEl.textContent = msg;
+    }
+
+    async function openRealCam() {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        statusEl.textContent = "Camera not supported here — using soft studio frame.";
+        showStudio("Camera not supported here. Switched to Studio Pose.");
         return;
       }
       if (stream) {
-        stream.getTracks().forEach(t => t.stop());
+        stream.getTracks().forEach(tr => tr.stop());
         stream = null;
       }
       try {
-        stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: facing },
-          audio: false
-        });
-        camVideo.srcObject = stream;
-        await camVideo.play();
-        camVideo.style.display = "block";
-        stageCanvas.style.display = "none";
-        syncFilterClasses();
-        statusEl.textContent = "Starting camera...";
-
-        let ready = false;
-        for (let attempt = 0; attempt < 8; attempt++) {
-          await wait(250);
-          if (hasLiveVideo()) {
-            ready = true;
-            break;
-          }
+        statusEl.textContent = "Opening camera...";
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: facing } },
+            audio: false
+          });
+        } catch (_) {
+          stream = await navigator.mediaDevices.getUserMedia({
+            video: true,
+            audio: false
+          });
         }
 
-        if (ready) {
-          camActive = true;
-          statusEl.textContent = "Camera is live!";
-        } else {
-          camActive = false;
-          camVideo.style.display = "none";
-          stageCanvas.style.display = "block";
-          paintFallback(0);
-          statusEl.textContent = "Camera feed unavailable — using soft studio frame.";
+        video.srcObject = stream;
+        studio.style.display = "none";
+        video.style.display = "block";
+        syncClasses();
+        await video.play();
+
+        for (let i = 0; i < 12; i++) {
+          if (video.videoWidth > 0 && video.videoHeight > 0) break;
+          await sleep(150);
         }
+
+        if (!video.videoWidth || !video.videoHeight) {
+          showStudio("Camera feed unavailable — switched to Studio Pose.");
+          return;
+        }
+        useCam = true;
+        statusEl.textContent = "Camera is live!";
       } catch (e) {
-        camActive = false;
-        camVideo.style.display = "none";
-        stageCanvas.style.display = "block";
-        paintFallback(0);
-        statusEl.textContent = "Camera permission off — using soft studio frame.";
+        showStudio("Camera blocked or busy — switched to Studio Pose.");
       }
     }
 
-    camBtn.onclick = () => {
-      if (!busy) enableCamera();
-    };
-
-    flipBtn.onclick = () => {
-      if (busy) return;
-      facing = facing === "user" ? "environment" : "user";
-      enableCamera();
-    };
-
-    function snap(seed) {
+    function takeShot(idx) {
       const c = document.createElement("canvas");
       c.width = 480;
-      c.height = 480;
+      c.height = 360;
       const ctx = c.getContext("2d");
 
-      if (camActive && camVideo.videoWidth && camVideo.videoHeight) {
+      if (useCam && video.videoWidth > 0 && video.videoHeight > 0) {
+        const vw = video.videoWidth;
+        const vh = video.videoHeight;
         ctx.save();
         if (facing === "user") {
           ctx.translate(c.width, 0);
           ctx.scale(-1, 1);
         }
-        const sc = Math.max(c.width / camVideo.videoWidth, c.height / camVideo.videoHeight);
-        const dw = camVideo.videoWidth * sc;
-        const dh = camVideo.videoHeight * sc;
-        ctx.drawImage(camVideo, (c.width - dw) / 2, (c.height - dh) / 2, dw, dh);
+        const sc = Math.max(c.width / vw, c.height / vh);
+        const dw = vw * sc;
+        const dh = vh * sc;
+        ctx.drawImage(video, (c.width - dw) / 2, (c.height - dh) / 2, dw, dh);
         ctx.restore();
       } else {
-        paintFallback(seed);
-        const sc = Math.max(c.width / stageCanvas.width, c.height / stageCanvas.height);
-        const dw = stageCanvas.width * sc;
-        const dh = stageCanvas.height * sc;
-        ctx.drawImage(stageCanvas, (c.width - dw) / 2, (c.height - dh) / 2, dw, dh);
+        paintStudio(ctx, c.width, c.height, idx);
       }
 
-      return c.toDataURL("image/png");
+      if (isBW) {
+        const img = ctx.getImageData(0, 0, c.width, c.height);
+        const d = img.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+          const v = Math.min(255, Math.max(0, (lum - 128) * 1.15 + 128));
+          d[i] = d[i + 1] = d[i + 2] = v;
+        }
+        ctx.putImageData(img, 0, 0);
+      }
+      return c;
     }
 
-    function drawCoverImage(ctx, img, dx, dy, dw, dh) {
-      const iw = img.naturalWidth || img.width;
-      const ih = img.naturalHeight || img.height;
-      if (!iw || !ih) return;
-      const ir = iw / ih;
+    function drawCover(ctx, srcCanvas, dx, dy, dw, dh) {
+      const sw0 = srcCanvas.width;
+      const sh0 = srcCanvas.height;
+      if (!sw0 || !sh0) return;
+      const ir = sw0 / sh0;
       const dr = dw / dh;
-      let sx = 0, sy = 0, sw = iw, sh = ih;
+      let sx = 0, sy = 0, sw = sw0, sh = sh0;
       if (ir > dr) {
-        sw = ih * dr;
-        sx = (iw - sw) / 2;
+        sw = sh0 * dr;
+        sx = (sw0 - sw) / 2;
       } else {
-        sh = iw / dr;
-        sy = (ih - sh) / 2;
+        sh = sw0 / dr;
+        sy = (sh0 - sh) / 2;
       }
-      ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+      ctx.drawImage(srcCanvas, sx, sy, sw, sh, dx, dy, dw, dh);
     }
 
-    function renderGallery() {
-      const lim = Number(keepCount.value);
-      targetNum.textContent = String(lim);
-      pickedNum.textContent = String(selected.length);
-      gallery.innerHTML = "";
+    function drawOut() {
+      octx.fillStyle = bgColor.value || "#ffffff";
+      octx.fillRect(0, 0, outCanvas.width, outCanvas.height);
 
-      shots.forEach((src, i) => {
-        const div = document.createElement("div");
-        const isSel = selected.includes(i);
-        div.className = "thumb" + (isSel ? " picked" : "");
-
-        const img = document.createElement("img");
-        img.src = src;
-
-        const tag = document.createElement("span");
-        tag.textContent = isSel ? `★ #${i + 1}` : `#${i + 1}`;
-
-        div.appendChild(img);
-        div.appendChild(tag);
-
-        div.onclick = () => {
-          if (isSel) {
-            selected = selected.filter(x => x !== i);
-          } else {
-            if (selected.length >= lim) selected.shift();
-            selected.push(i);
-          }
-          renderGallery();
-          renderStrip();
-        };
-
-        gallery.appendChild(div);
-      });
-    }
-
-    function renderStrip() {
-      const lim = Number(keepCount.value);
-      octx.fillStyle = frameColor;
-      octx.fillRect(0, 0, stripOut.width, stripOut.height);
-
-      octx.strokeStyle = "#d9b8c5";
+      octx.strokeStyle = "#151515";
       octx.lineWidth = 2;
-      octx.strokeRect(12, 12, stripOut.width - 24, stripOut.height - 24);
+      octx.strokeRect(10, 10, outCanvas.width - 20, outCanvas.height - 20);
 
-      octx.fillStyle = "#232028";
-      octx.font = "900 17px sans-serif";
+      octx.fillStyle = "#151515";
+      octx.font = "800 18px monospace";
       octx.textAlign = "center";
-      octx.fillText("★ MELAIA.STAR ★", stripOut.width / 2, 38);
+      octx.fillText("★ MELAIA.STAR ★", outCanvas.width / 2, 38);
 
-      const boxW = 240;
-      const boxH = lim === 3 ? 200 : 156;
-      const gap = 12;
-      const x = (stripOut.width - boxW) / 2;
-      const top = 54;
+      const sw = 195;
+      const ph = 135;
+      const gap = 10;
+      const topY = 58;
+      const lx = 48;
+      const rx = outCanvas.width - 48 - sw;
 
-      for (let i = 0; i < lim; i++) {
-        const y = top + i * (boxH + gap);
-        octx.fillStyle = "rgba(35, 32, 40, 0.04)";
-        octx.fillRect(x, y, boxW, boxH);
-
-        const idx = selected[i];
-        if (idx !== undefined && shots[idx]) {
-          const im = new Image();
-          im.src = shots[idx];
-          im.onload = () => {
-            drawCoverImage(octx, im, x, y, boxW, boxH);
-            octx.fillStyle = "#e56b92";
-            octx.font = "800 13px sans-serif";
-            octx.textAlign = "right";
-            octx.fillText("✦", x + boxW - 8, y + boxH - 8);
-          };
+      [lx, rx].forEach((sx, s) => {
+        for (let i = 0; i < 4; i++) {
+          const pIdx = s * 4 + i;
+          const y = topY + i * (ph + gap);
+          octx.fillStyle = "rgba(0,0,0,0.06)";
+          octx.fillRect(sx, y, sw, ph);
+          if (photos[pIdx]) {
+            drawCover(octx, photos[pIdx], sx, y, sw, ph);
+          }
+          octx.fillStyle = "#151515";
+          octx.font = "700 13px sans-serif";
+          octx.textAlign = "right";
+          octx.fillText("★", sx + sw - 6, y + ph - 6);
         }
-      }
+      });
 
-      const note = noteInput.value.trim();
-      if (note) {
-        octx.fillStyle = "#232028";
-        octx.font = "800 17px sans-serif";
-        octx.textAlign = "center";
-        octx.fillText(note, stripOut.width / 2, stripOut.height - 46);
-      }
-
-      octx.fillStyle = "#676270";
-      octx.font = "700 12px sans-serif";
+      const fy = topY + 4 * ph + 3 * gap + 32;
+      const note = noteText.value.trim();
+      octx.fillStyle = "#151515";
       octx.textAlign = "center";
-      octx.fillText("MELAIA.STAR • DEMA.STAR", stripOut.width / 2, stripOut.height - 20);
+      if (note) {
+        octx.font = "800 18px monospace";
+        octx.fillText(note, outCanvas.width / 2, fy);
+      }
+
+      octx.font = "600 12px monospace";
+      octx.fillText("DEMA.STAR • ★ 8 POSES • 2 STRIPS ★", outCanvas.width / 2, fy + (note ? 24 : 6));
     }
 
-    startBtn.onclick = async () => {
-      if (busy) return;
-      busy = true;
-      startBtn.disabled = true;
-      camBtn.disabled = true;
-      flipBtn.disabled = true;
-      shots = [];
-      selected = [];
+    camBtn.onclick = () => openRealCam();
 
-      if (!camActive) {
-        await enableCamera();
-      }
-
-      const total = Number(shotCount.value);
-      for (let i = 1; i <= total; i++) {
-        statusEl.textContent = `Snapping shot ${i} of ${total}...`;
-        countPop.style.display = "flex";
-        for (let c = 3; c >= 1; c--) {
-          countPop.textContent = String(c);
-          if (!camActive) paintFallback(i);
-          await wait(450);
-        }
-        countPop.style.display = "none";
-        shots.push(snap(i));
-        renderGallery();
-        await wait(240);
-      }
-
-      const lim = Number(keepCount.value);
-      selected = shots.slice(0, lim).map((_, idx) => idx);
-      renderGallery();
-      renderStrip();
-      statusEl.textContent = `Done! Pick your ${lim} favorite shots.`;
-      busy = false;
-      startBtn.disabled = false;
-      camBtn.disabled = false;
-      flipBtn.disabled = false;
+    flipBtn.onclick = () => {
+      if (running) return;
+      facing = facing === "user" ? "environment" : "user";
+      openRealCam();
     };
 
-    resetBtn.onclick = () => {
-      if (busy) return;
-      shots = [];
-      selected = [];
-      renderGallery();
-      renderSt
+    studioBtn.onclick = () => {
+      if (running) return;
+      showStudio("Studio pose active.");
+    };
+
+    bwBtn.onclick = () => {
+      isBW = true;
+      bwBtn.classList.add("selected");
+      colBtn.classList.remove("selected");
+      syncClasses();
+      if (photos.length) drawOut();
+    };
+
+    colBtn.onclick = () => {
+      isBW = false;
+      colBtn.classList.add("selected");
+      bwBtn.classList.remove("selected");
+      syncClasses();
+      if (photos.length) drawOut();
+    };
+
+    musicBtn.onclick = () => {
+      musicOn = !musicOn;
+      musicBtn.textContent = musicOn ? "MUSIC: ON" : "MUSIC: OFF";
+      if (!musicOn) stopMusic();
+      else if (running) startMusic();
+    };
+
+    bgColor.oninput = drawOut;
+    noteText.oninput = drawOut;
+
+    clearBtn.onclick = () => {
+      if (running) return;
+      photos = [];
+      drawOut();
+      statusEl.textContent = "Cleared.";
+    };
+
+    startBtn.onclick = async () => {
+      if (running) return;
+      running = true;
+      photos = [];
+      startMusic();
+
+      for (let i = 0; i < 8; i++) {
+        poseTitle.textContent = lines[i % lines.length];
+        statusEl.textContent = `Pose ${i + 1} of 8...`;
+        await sleep(650);
+        countEl.style.display = "flex";
+        for (let n = 3; n >= 1; n--) {
+          countEl.textContent = String(n);
+          await sleep(750);
+        }
+        countEl.style.display = "none";
+        flashEl.style.opacity = "0.85";
+        await sleep(120);
+        flashEl.style.opacity = "0";
+        photos.push(takeShot(i));
+        await sleep(450);
+      }
+
+      stopMusic();
+      poseTitle.textContent = "★ MELAIA.STAR ★";
+      devEl.style.display = "flex";
+      statusEl.textContent = "DEVELOPING...";
+      await sleep(1600);
+      devEl.style.display = "none";
+      drawOut();
+      statusEl.textContent = "Done! Save your PNG below.";
+      running = false;
+    };
+
+    saveBtn.onclick = () => {
+      drawOut();
+      const link = document.createElement("a");
+      link.download = "melaia-star.png";
+      link.href = outCanvas.toDataURL("image/png");
+      link.click();
+    };
+
+    printBtn.onclick = () => {
+      drawOut();
+      window.print();
+    };
+
+    drawOut();
+    showStudio("Ready.");
+  </script>
+</body>
+</html>
