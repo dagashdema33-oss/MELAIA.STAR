@@ -2,474 +2,345 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MELAIA.STAR — Photobooth</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: "Courier New", Courier, monospace, sans-serif;
       background-color: #f3f2ee;
-      background-image:
-        radial-gradient(circle at 12% 18%, rgba(21,21,21,0.08) 1.5px, transparent 1.5px),
-        radial-gradient(circle at 86% 24%, rgba(21,21,21,0.08) 1.5px, transparent 1.5px),
-        radial-gradient(circle at 22% 78%, rgba(21,21,21,0.07) 1.5px, transparent 1.5px),
-        radial-gradient(circle at 78% 82%, rgba(21,21,21,0.08) 1.5px, transparent 1.5px);
-      background-size: 180px 180px;
       color: #151515;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 20px 14px 40px;
+      padding: 18px 14px 40px;
       position: relative;
-      overflow-x: hidden;
     }
-    .page-stars {
+    .star-bg {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
     }
-    .page-star {
+    .star-bg span {
       position: absolute;
       color: #151515;
-      user-select: none;
-      line-height: 1;
+      opacity: 0.35;
     }
-    .topbar, .booth-layout, footer {
+    .wrap {
       position: relative;
       z-index: 1;
+      max-width: 980px;
+      margin: 0 auto;
     }
-    .topbar {
-      width: 100%;
-      max-width: 1040px;
+    header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 14px;
+      padding-bottom: 12px;
       margin-bottom: 20px;
-      border-bottom: 1.5px solid #151515;
+      border-bottom: 2px solid #151515;
     }
     .brand {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 800;
-      letter-spacing: 0.16em;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      letter-spacing: 0.14em;
     }
-    .top-pill {
+    .badge {
       font-size: 0.78rem;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 4px 10px;
       border: 1.5px solid #151515;
-      border-radius: 999px;
       background: #fff;
+      border-radius: 999px;
     }
-    .booth-layout {
-      width: 100%;
-      max-width: 1040px;
+    .grid {
       display: grid;
-      grid-template-columns: 0.92fr 1.08fr;
-      gap: 28px;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
       align-items: start;
     }
-    @media (max-width: 880px) {
-      .booth-layout { grid-template-columns: 1fr; }
+    @media (max-width: 820px) {
+      .grid { grid-template-columns: 1fr; }
     }
-    .left-col {
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
-      padding-top: 4px;
+    .box {
+      background: #fff;
+      border: 2px solid #151515;
+      padding: 16px;
+      box-shadow: 5px 5px 0 #151515;
     }
-    .hero-star {
-      font-size: 2.3rem;
-      line-height: 1;
-      color: #151515;
-      width: fit-content;
-    }
-    .big-specs {
-      font-size: 2.45rem;
-      line-height: 1.02;
+    .big-title {
+      font-size: 2rem;
+      line-height: 1.1;
       font-weight: 900;
-      letter-spacing: -0.02em;
+      margin-bottom: 10px;
     }
-    .sub-desc {
+    .desc {
       font-size: 0.88rem;
-      line-height: 1.55;
       color: #444;
-      max-width: 390px;
+      margin-bottom: 16px;
+      line-height: 1.5;
     }
-    .option-group {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
+    .row-group {
+      margin-bottom: 14px;
     }
-    .option-label {
-      font-size: 0.74rem;
+    .label {
+      display: block;
+      font-size: 0.78rem;
       font-weight: 800;
-      letter-spacing: 0.12em;
+      margin-bottom: 6px;
       text-transform: uppercase;
-      color: #555;
     }
-    .chip-row {
+    .btns {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
     button {
-      -webkit-tap-highlight-color: transparent;
-      -webkit-touch-callout: none;
-      user-select: none;
-      touch-action: manipulation;
-    }
-    button:focus:not(:focus-visible) {
-      outline: none;
-      box-shadow: none;
-    }
-    .chip {
-      height: 34px;
-      padding: 0 12px;
-      border: 1.5px solid #151515;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 2px solid #151515;
       background: #fff;
       color: #151515;
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 700;
+      border-radius: 5px;
       cursor: pointer;
-      border-radius: 4px;
     }
-    .chip.active {
+    button.primary {
       background: #151515;
       color: #fff;
     }
-    .mini-inputs {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+    button.active {
+      background: #151515;
+      color: #fff;
     }
-    .mini-box {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
     }
     input[type="text"], input[type="color"] {
       width: 100%;
-      height: 36px;
+      height: 38px;
       border: 1.5px solid #151515;
-      border-radius: 4px;
-      background: #fff;
-      color: #151515;
-      font-family: inherit;
-      font-size: 0.85rem;
+      border-radius: 5px;
       padding: 0 8px;
-      -webkit-tap-highlight-color: transparent;
+      font-family: inherit;
+      background: #fff;
     }
     input[type="color"] {
       padding: 2px;
-      cursor: pointer;
     }
-    .start-row {
-      display: flex;
-      flex-wrap: wrap;
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-top: 4px;
+      margin-bottom: 14px;
     }
-    .start-btn {
-      height: 46px;
-      padding: 0 22px;
-      border: 2px solid #151515;
-      background: #151515;
-      color: #fff;
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      cursor: pointer;
-      border-radius: 4px;
-    }
-    .ghost-btn {
-      height: 46px;
-      padding: 0 14px;
-      border: 1.5px solid #151515;
-      background: #fff;
+    .status {
+      margin-top: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
       color: #151515;
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      border-radius: 4px;
+      min-height: 22px;
     }
-    button:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-    .status-line {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: #222;
-      min-height: 20px;
-    }
-    .right-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 18px;
-    }
-    .scalloped-frame {
-      width: 100%;
-      max-width: 470px;
-      background: #fff;
-      border: 2px solid #151515;
-      padding: 16px;
-      box-shadow: 7px 7px 0 #151515;
-      position: relative;
-    }
-    .scalloped-frame::before {
-      content: "✦ ★ ✦ ★ ✦ ★ ✦ ★ ✦ ★ ✦";
-      position: absolute;
-      top: -11px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #f3f2ee;
-      padding: 0 10px;
-      font-size: 0.72rem;
-      letter-spacing: 6px;
-      white-space: nowrap;
-      color: #151515;
-      font-weight: 700;
-    }
-    .inner-border {
+    .cam-frame {
       border: 2px dashed #151515;
-      padding: 10px;
+      padding: 8px;
+      background: #faf9f5;
     }
-    .cam-box {
+    .cam-view {
       position: relative;
       width: 100%;
-      aspect-ratio: 4 / 3.45;
-      background: #eae8e2;
+      aspect-ratio: 4 / 3;
+      background: #181818;
       overflow: hidden;
-      touch-action: none;
     }
-    .zoom-layer {
-      width: 100%;
-      height: 100%;
-      transform-origin: center center;
-      transition: transform 0.05s linear;
-    }
-    canvas.stage {
+    video, canvas.preview-canvas {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
+    .mirror { transform: scaleX(-1); }
     .bw { filter: grayscale(100%) contrast(1.15); }
-    .natural { filter: none; }
-    .zoom-tag {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      background: rgba(21, 21, 21, 0.72);
-      color: #fff;
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 3px;
-      z-index: 2;
-      pointer-events: none;
-    }
-    .count-overlay {
+    .overlay-msg {
       position: absolute;
       inset: 0;
       display: none;
       align-items: center;
       justify-content: center;
-      background: rgba(0, 0, 0, 0.35);
-      color: #fff;
-      font-size: 5rem;
+      font-size: 3.5rem;
       font-weight: 900;
+      color: #fff;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 3;
+    }
+    .dev-msg {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      color: #151515;
+      background: rgba(255, 255, 255, 0.94);
       z-index: 4;
     }
-    .dev-overlay {
-      position: absolute;
-      inset: 0;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      background: rgba(255, 255, 255, 0.95);
-      color: #151515;
-      font-size: 1.5rem;
-      font-weight: 900;
-      letter-spacing: 0.25em;
-      z-index: 5;
-    }
-    .flash-overlay {
+    .flash {
       position: absolute;
       inset: 0;
       background: #fff;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.14s ease;
-      z-index: 6;
+      transition: opacity 0.12s;
+      z-index: 5;
     }
-    .frame-caption {
-      margin-top: 10px;
+    .frame-title {
       text-align: center;
-      font-size: 0.84rem;
       font-weight: 800;
-      letter-spacing: 0.14em;
-      min-height: 20px;
+      margin-top: 8px;
+      font-size: 0.85rem;
     }
-    .result-card {
-      width: 100%;
-      max-width: 470px;
-      background: #fff;
-      border: 2px solid #151515;
-      padding: 16px;
+    .result-area {
+      margin-top: 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 12px;
     }
-    canvas#resultCanvas {
+    canvas#stripCanvas {
       width: 100%;
-      max-width: 390px;
+      max-width: 420px;
       height: auto;
-      border: 1px solid #ddd;
+      border: 1.5px solid #151515;
       background: #fff;
     }
-    .result-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-    }
     footer {
+      text-align: center;
       margin-top: 28px;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: #555;
-    }
-    @media print {
-      body * { visibility: hidden; }
-      #resultCanvas, #resultCanvas * { visibility: visible; }
-      #resultCanvas {
-        position: fixed;
-        left: 50%;
-        top: 12px;
-        transform: translateX(-50%);
-        max-height: 94vh;
-        width: auto;
-      }
     }
   </style>
 </head>
 <body>
-  <div class="page-stars" aria-hidden="true">
-    <span class="page-star" style="top: 14%; left: 7%; font-size: 14px; opacity: 0.45;">★</span>
-    <span class="page-star" style="top: 22%; right: 8%; font-size: 18px; opacity: 0.35;">✦</span>
-    <span class="page-star" style="top: 48%; left: 4%; font-size: 12px; opacity: 0.35;">✦</span>
-    <span class="page-star" style="top: 62%; right: 6%; font-size: 15px; opacity: 0.45;">★</span>
-    <span class="page-star" style="top: 84%; left: 11%; font-size: 16px; opacity: 0.4;">★</span>
-    <span class="page-star" style="top: 88%; right: 12%; font-size: 13px; opacity: 0.35;">✦</span>
+  <div class="star-bg" aria-hidden="true">
+    <span style="top:12%; left:5%; font-size:18px;">★</span>
+    <span style="top:25%; right:6%; font-size:20px;">✦</span>
+    <span style="top:65%; left:4%; font-size:16px;">✦</span>
+    <span style="top:78%; right:5%; font-size:18px;">★</span>
   </div>
 
-  <header class="topbar">
-    <div class="brand"><span>★</span><span>MELAIA.STAR</span></div>
-    <div class="top-pill">8 POSES • 1 SONG • 2 STRIPS</div>
-  </header>
+  <div class="wrap">
+    <header>
+      <div class="brand">★ MELAIA.STAR</div>
+      <div class="badge">8 POSES • 2 STRIPS</div>
+    </header>
 
-  <main class="booth-layout">
-    <section class="left-col">
-      <div class="hero-star" aria-hidden="true">★</div>
-      <div class="big-specs">
-        8 POSES<br />
-        1 SONG<br />
-        2 STRIPS
-      </div>
-      <p class="sub-desc">
-        Step into MELAIA.STAR — strike 8 poses with background music, watch your strip develop, and save your twin strips.
-      </p>
+    <div class="grid">
+      <div class="box">
+        <div class="big-title">★ 8 POSES<br />1 SONG<br />2 STRIPS</div>
+        <p class="desc">MELAIA.STAR photobooth — take 8 shots and save your twin strips.</p>
 
-      <div class="option-group">
-        <div class="option-label">Filter</div>
-        <div class="chip-row" id="filterChips">
-          <button type="button" class="chip active" data-filter="bw">B&amp;W</button>
-          <button type="button" class="chip" data-filter="natural">Color</button>
-        </div>
-      </div>
-
-      <div class="mini-inputs">
-        <label class="mini-box">
-          <span class="option-label">Frame Color</span>
-          <input id="colorInput" type="color" value="#ffffff" />
-        </label>
-        <label class="mini-box">
-          <span class="option-label">Note</span>
-          <input id="captionInput" type="text" maxlength="26" placeholder="MELAIA.STAR moments..." />
-        </label>
-      </div>
-
-      <div class="start-row">
-        <button id="startBtn" class="start-btn" type="button">START ▶</button>
-        <button id="musicBtn" class="ghost-btn" type="button">♪ Music: On</button>
-        <button id="zoomResetBtn" class="ghost-btn" type="button">1.0x</button>
-        <button id="clearBtn" class="ghost-btn" type="button">Clear</button>
-      </div>
-
-      <div id="statusLine" class="status-line">Studio ready. Pinch stage with two fingers to zoom.</div>
-    </section>
-
-    <section class="right-col">
-      <div class="scalloped-frame">
-        <div class="inner-border">
-          <div id="camBox" class="cam-box">
-            <span id="zoomTag" class="zoom-tag">1.0x</span>
-            <div id="zoomLayer" class="zoom-layer">
-              <canvas id="studioCanvas" class="stage bw"></canvas>
-            </div>
-            <div id="countOverlay" class="count-overlay">3</div>
-            <div id="devOverlay" class="dev-overlay">DEVELOPING...</div>
-            <div id="flashOverlay" class="flash-overlay"></div>
+        <div class="row-group">
+          <span class="label">Camera</span>
+          <div class="btns">
+            <button type="button" id="openCamBtn" class="primary">Open Camera</button>
+            <button type="button" id="switchCamBtn">Switch Front/Back</button>
           </div>
-          <div id="frameCaption" class="frame-caption">★ MELAIA.STAR ★</div>
         </div>
+
+        <div class="row-group">
+          <span class="label">Filter</span>
+          <div class="btns">
+            <button type="button" id="bwBtn" class="active">B&amp;W</button>
+            <button type="button" id="colorBtn">Color</button>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <label class="label" for="frameColor">Frame Color</label>
+            <input type="color" id="frameColor" value="#ffffff" />
+          </div>
+          <div>
+            <label class="label" for="noteInput">Note</label>
+            <input type="text" id="noteInput" maxlength="25" placeholder="Write note..." />
+          </div>
+        </div>
+
+        <div class="btns">
+          <button type="button" id="startBtn" class="primary">START 8 SHOTS ▶</button>
+          <button type="button" id="musicBtn">Music: On</button>
+          <button type="button" id="clearBtn">Clear</button>
+        </div>
+
+        <div id="statusText" class="status">Click "Open Camera" or start directly.</div>
       </div>
 
-      <div class="result-card">
-        <canvas id="resultCanvas" width="540" height="820"></canvas>
-        <div class="result-actions">
-          <button id="saveBtn" class="start-btn" type="button">SAVE PNG</button>
-          <button id="printBtn" class="ghost-btn" type="button">PRINT</button>
+      <div class="box">
+        <div class="cam-frame">
+          <div class="cam-view">
+            <video id="video" playsinline autoplay muted class="mirror bw"></video>
+            <canvas id="fallbackCanvas" class="preview-canvas bw" style="display:none;"></canvas>
+            <div id="countBox" class="overlay-msg">3</div>
+            <div id="devBox" class="dev-msg">DEVELOPING...</div>
+            <div id="flashBox" class="flash"></div>
+          </div>
+          <div id="poseLabel" class="frame-title">★ MELAIA.STAR ★</div>
         </div>
       </div>
-    </section>
-  </main>
+    </div>
 
-  <footer>★ MELAIA.STAR • DEMA.STAR • Dema.dagash.2026 ★</footer>
+    <div class="box result-area">
+      <canvas id="stripCanvas" width="520" height="780"></canvas>
+      <div class="btns">
+        <button type="button" id="saveBtn" class="primary">SAVE PNG</button>
+        <button type="button" id="printBtn">PRINT</button>
+      </div>
+    </div>
+
+    <footer>★ MELAIA.STAR • DEMA.STAR • Dema.dagash.2026 ★</footer>
+  </div>
 
   <script>
-    const camBox = document.getElementById("camBox");
-    const zoomLayer = document.getElementById("zoomLayer");
-    const zoomTag = document.getElementById("zoomTag");
-    const studioCanvas = document.getElementById("studioCanvas");
-    const countOverlay = document.getElementById("countOverlay");
-    const devOverlay = document.getElementById("devOverlay");
-    const flashOverlay = document.getElementById("flashOverlay");
-    const frameCaption = document.getElementById("frameCaption");
-    const colorInput = document.getElementById("colorInput");
-    const captionInput = document.getElementById("captionInput");
+    const openCamBtn = document.getElementById("openCamBtn");
+    const switchCamBtn = document.getElementById("switchCamBtn");
+    const bwBtn = document.getElementById("bwBtn");
+    const colorBtn = document.getElementById("colorBtn");
+    const frameColor = document.getElementById("frameColor");
+    const noteInput = document.getElementById("noteInput");
     const startBtn = document.getElementById("startBtn");
     const musicBtn = document.getElementById("musicBtn");
-    const zoomResetBtn = document.getElementById("zoomResetBtn");
     const clearBtn = document.getElementById("clearBtn");
     const saveBtn = document.getElementById("saveBtn");
     const printBtn = document.getElementById("printBtn");
-    const resultCanvas = document.getElementById("resultCanvas");
-    const statusLine = document.getElementById("statusLine");
-    const rctx = resultCanvas.getContext("2d");
+    const statusText = document.getElementById("statusText");
+    const video = document.getElementById("video");
+    const fallbackCanvas = document.getElementById("fallbackCanvas");
+    const countBox = document.getElementById("countBox");
+    const devBox = document.getElementById("devBox");
+    const flashBox = document.getElementById("flashBox");
+    const poseLabel = document.getElementById("poseLabel");
+    const stripCanvas = document.getElementById("stripCanvas");
+    const sctx = stripCanvas.getContext("2d");
 
-    const posePrompts = [
+    let facing = "user";
+    let filterMode = "bw";
+    let camActive = false;
+    let stream = null;
+    let busy = false;
+    let musicOn = true;
+    let frames = [];
+    let tick = 0;
+
+    let audioCtx = null;
+    let timer = null;
+    let step = 0;
+    const tune = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 698.46];
+
+    const prompts = [
       "AND TWICE SHY",
       "I KEEP MY DISTANCE",
       "BUT I STILL CATCH YOUR EYE",
@@ -480,175 +351,140 @@
       "MELAIA.STAR NIGHT"
     ];
 
-    let selectedFilter = "bw";
-    let running = false;
-    let musicOn = true;
-    let tick = 0;
-    let poses = [];
-
-    let zoom = 1;
-    let startPinchDist = 0;
-    let startPinchZoom = 1;
-
-    let audioCtx = null;
-    let songTimer = null;
-    let noteStep = 0;
-    const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 659.25, 587.33, 880.0];
-
-    function wait(ms) {
+    function sleep(ms) {
       return new Promise(r => setTimeout(r, ms));
     }
 
-    function playTone(freq) {
+    function playNote(f) {
       if (!musicOn) return;
       try {
-        if (!audioCtx) {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          audioCtx = new AC();
-        }
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === "suspended") audioCtx.resume();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 0.04);
-        gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 0.34);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.36);
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = "triangle";
+        o.frequency.value = f;
+        g.gain.setValueAtTime(0.03, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 0.32);
+        o.connect(g);
+        g.connect(audioCtx.destination);
+        o.start();
+        o.stop(audioCtx.currentTime + 0.34);
       } catch (e) {}
     }
 
-    function startSong() {
-      stopSong();
+    function startMusic() {
+      stopMusic();
       if (!musicOn) return;
-      noteStep = 0;
-      playTone(notes[noteStep % notes.length]);
-      noteStep++;
-      songTimer = setInterval(() => {
-        if (!running || !musicOn) {
-          stopSong();
-          return;
-        }
-        playTone(notes[noteStep % notes.length]);
-        noteStep++;
-      }, 400);
+      step = 0;
+      playNote(tune[0]);
+      step++;
+      timer = setInterval(() => {
+        if (!busy || !musicOn) return stopMusic();
+        playNote(tune[step % tune.length]);
+        step++;
+      }, 420);
     }
 
-    function stopSong() {
-      if (songTimer) {
-        clearInterval(songTimer);
-        songTimer = null;
+    function stopMusic() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
       }
     }
 
-    musicBtn.addEventListener("click", (e) => {
-      e.currentTarget.blur();
-      musicOn = !musicOn;
-      musicBtn.textContent = musicOn ? "♪ Music: On" : "♪ Music: Off";
-      if (!musicOn) stopSong();
-      else if (running) startSong();
-    });
-
-    function applyZoom(val) {
-      zoom = Math.min(3, Math.max(0.7, Number(val.toFixed(2))));
-      zoomLayer.style.transform = `scale(${zoom})`;
-      zoomTag.textContent = `${zoom.toFixed(1)}x`;
+    function applyFilterStyles() {
+      const fClass = filterMode === "bw" ? "bw" : "";
+      const mClass = facing === "user" ? "mirror" : "";
+      video.className = `${mClass} ${fClass}`.trim();
+      fallbackCanvas.className = `preview-canvas ${fClass}`.trim();
     }
 
-    function touchDist(t) {
-      return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
-    }
-
-    camBox.addEventListener("touchstart", (e) => {
-      if (e.touches.length === 2) {
-        e.preventDefault();
-        startPinchDist = touchDist(e.touches);
-        startPinchZoom = zoom;
-      }
-    }, { passive: false });
-
-    camBox.addEventListener("touchmove", (e) => {
-      if (e.touches.length === 2 && startPinchDist > 0) {
-        e.preventDefault();
-        applyZoom(startPinchZoom * (touchDist(e.touches) / startPinchDist));
-      }
-    }, { passive: false });
-
-    camBox.addEventListener("touchend", (e) => {
-      if (e.touches.length < 2) startPinchDist = 0;
-    });
-
-    camBox.addEventListener("wheel", (e) => {
-      e.preventDefault();
-      applyZoom(zoom + (e.deltaY < 0 ? 0.1 : -0.1));
-    }, { passive: false });
-
-    zoomResetBtn.addEventListener("click", (e) => {
-      e.currentTarget.blur();
-      applyZoom(1);
-    });
-
-    function updateFilterClass() {
-      studioCanvas.className = `stage ${selectedFilter === "bw" ? "bw" : "natural"}`;
-    }
-
-    function drawStudioPose(ctx, w, h, idx) {
-      ctx.fillStyle = "#eae8e2";
+    function drawFallback(ctx, w, h, idx) {
+      ctx.fillStyle = "#ebe9e2";
       ctx.fillRect(0, 0, w, h);
-      const sway = Math.sin(tick * 0.08 + idx) * 14;
-      const lift = Math.cos(tick * 0.06 + idx) * 6;
+      const dx = Math.sin(tick * 0.08 + idx) * 14;
       ctx.fillStyle = "#181818";
       ctx.beginPath();
-      ctx.arc(w * 0.5 + sway * 0.4, h * 0.34 + lift * 0.4, Math.min(w, h) * 0.14, 0, Math.PI * 2);
+      ctx.arc(w * 0.5 + dx * 0.4, h * 0.34, Math.min(w, h) * 0.14, 0, Math.PI * 2);
       ctx.fill();
       ctx.beginPath();
-      ctx.roundRect(w * 0.28 + sway * 0.25, h * 0.51 + lift * 0.25, w * 0.44, h * 0.34, 38);
+      ctx.roundRect(w * 0.28 + dx * 0.25, h * 0.52, w * 0.44, h * 0.34, 34);
       ctx.fill();
-      ctx.fillStyle = "#555";
-      ctx.font = "700 18px monospace";
+      ctx.fillStyle = "#444";
+      ctx.font = "700 16px monospace";
       ctx.textAlign = "center";
-      ctx.fillText("★ MELAIA.STAR STUDIO ★", w * 0.5, h * 0.93);
+      ctx.fillText("★ MELAIA.STAR ★", w * 0.5, h * 0.93);
     }
 
-    function startStudioLoop() {
-      studioCanvas.width = 600;
-      studioCanvas.height = 750;
-      const sctx = studioCanvas.getContext("2d");
-      const loop = () => {
+    function runFallbackPreview() {
+      fallbackCanvas.width = 480;
+      fallbackCanvas.height = 360;
+      video.style.display = "none";
+      fallbackCanvas.style.display = "block";
+      const fctx = fallbackCanvas.getContext("2d");
+      setInterval(() => {
         tick++;
-        drawStudioPose(sctx, studioCanvas.width, studioCanvas.height, 0);
-        requestAnimationFrame(loop);
-      };
-      loop();
+        drawFallback(fctx, fallbackCanvas.width, fallbackCanvas.height, 0);
+      }, 40);
     }
 
-    function drawZoomedCover(ctx, src, sw, sh, dw, dh, z) {
-      const scale = Math.max(dw / sw, dh / sh) * z;
-      const w = sw * scale;
-      const h = sh * scale;
-      const x = (dw - w) / 2;
-      const y = (dh - h) / 2;
-      ctx.fillStyle = "#eae8e2";
-      ctx.fillRect(0, 0, dw, dh);
-      ctx.drawImage(src, x, y, w, h);
+    async function startRealCamera() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        camActive = false;
+        runFallbackPreview();
+        statusText.textContent = "Browser does not support camera here. Using studio preview.";
+        return;
+      }
+
+      if (stream) {
+        stream.getTracks().forEach(t => t.stop());
+        stream = null;
+      }
+
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: facing },
+          audio: false
+        });
+        video.srcObject = stream;
+        await video.play();
+        camActive = true;
+        fallbackCanvas.style.display = "none";
+        video.style.display = "block";
+        applyFilterStyles();
+        statusText.textContent = "Camera is open!";
+      } catch (err) {
+        camActive = false;
+        runFallbackPreview();
+        statusText.textContent = "Camera permission blocked or unavailable. Allow camera in browser or use studio preview.";
+      }
     }
 
-    function snapPose(idx) {
+    function capturePhoto(idx) {
       const c = document.createElement("canvas");
-      c.width = 600;
-      c.height = 750;
+      c.width = 480;
+      c.height = 360;
       const ctx = c.getContext("2d");
 
-      const temp = document.createElement("canvas");
-      temp.width = c.width;
-      temp.height = c.height;
-      drawStudioPose(temp.getContext("2d"), temp.width, temp.height, idx);
-      drawZoomedCover(ctx, temp, temp.width, temp.height, c.width, c.height, zoom);
+      if (camActive && video.readyState >= 2) {
+        const vw = video.videoWidth || 480;
+        const vh = video.videoHeight || 360;
+        ctx.save();
+        if (facing === "user") {
+          ctx.translate(c.width, 0);
+          ctx.scale(-1, 1);
+        }
+        const scale = Math.max(c.width / vw, c.height / vh);
+        const dw = vw * scale;
+        const dh = vh * scale;
+        ctx.drawImage(video, (c.width - dw) / 2, (c.height - dh) / 2, dw, dh);
+        ctx.restore();
+      } else {
+        drawFallback(ctx, c.width, c.height, idx);
+      }
 
-      if (selectedFilter === "bw") {
+      if (filterMode === "bw") {
         const img = ctx.getImageData(0, 0, c.width, c.height);
         const d = img.data;
         for (let i = 0; i < d.length; i += 4) {
@@ -661,29 +497,147 @@
       return c;
     }
 
-    function isDark(hex) {
-      const clean = (hex || "#ffffff").replace("#", "");
-      if (clean.length !== 6) return false;
-      const r = parseInt(clean.slice(0, 2), 16);
-      const g = parseInt(clean.slice(2, 4), 16);
-      const b = parseInt(clean.slice(4, 6), 16);
-      return (0.299 * r + 0.587 * g + 0.114 * b) < 135;
+    function drawStrips() {
+      const bg = frameColor.value || "#ffffff";
+      sctx.fillStyle = bg;
+      sctx.fillRect(0, 0, stripCanvas.width, stripCanvas.height);
+
+      sctx.strokeStyle = "#151515";
+      sctx.lineWidth = 2;
+      sctx.strokeRect(10, 10, stripCanvas.width - 20, stripCanvas.height - 20);
+
+      sctx.fillStyle = "#151515";
+      sctx.font = "800 18px monospace";
+      sctx.textAlign = "center";
+      sctx.fillText("★ MELAIA.STAR ★", stripCanvas.width / 2, 38);
+
+      const stripW = 195;
+      const photoH = 135;
+      const gap = 10;
+      const topY = 58;
+      const leftX = 48;
+      const rightX = stripCanvas.width - 48 - stripW;
+
+      [leftX, rightX].forEach((sx, sIdx) => {
+        for (let i = 0; i < 4; i++) {
+          const idx = sIdx * 4 + i;
+          const y = topY + i * (photoH + gap);
+          sctx.fillStyle = "rgba(0,0,0,0.06)";
+          sctx.fillRect(sx, y, stripW, photoH);
+          if (frames[idx]) {
+            sctx.drawImage(frames[idx], sx, y, stripW, photoH);
+          }
+          sctx.fillStyle = "#151515";
+          sctx.font = "700 13px sans-serif";
+          sctx.textAlign = "right";
+          sctx.fillText("★", sx + stripW - 6, y + photoH - 6);
+        }
+      });
+
+      const footY = topY + 4 * photoH + 3 * gap + 30;
+      const note = noteInput.value.trim();
+      sctx.fillStyle = "#151515";
+      sctx.font = "700 15px monospace";
+      sctx.textAlign = "center";
+      if (note) sctx.fillText(note, stripCanvas.width / 2, footY);
+
+      sctx.font = "600 12px monospace";
+      sctx.fillText("DEMA.STAR • ★ 8 POSES • 2 STRIPS ★", stripCanvas.width / 2, footY + (note ? 22 : 6));
     }
 
-    function renderTwinStrips() {
-      const bg = colorInput.value || "#ffffff";
-      const dark = isDark(bg);
-      const fg = dark ? "#ffffff" : "#151515";
-      const muted = dark ? "rgba(255,255,255,0.72)" : "rgba(21,21,21,0.65)";
-      const slotBg = dark ? "rgba(255,255,255,0.12)" : "rgba(21,21,21,0.06)";
+    openCamBtn.onclick = () => startRealCamera();
 
-      rctx.fillStyle = bg;
-      rctx.fillRect(0, 0, resultCanvas.width, resultCanvas.height);
+    switchCamBtn.onclick = () => {
+      if (busy) return;
+      facing = facing === "user" ? "environment" : "user";
+      startRealCamera();
+    };
 
-      rctx.strokeStyle = fg;
-      rctx.lineWidth = 2;
-      rctx.strokeRect(12, 12, resultCanvas.width - 24, resultCanvas.height - 24);
+    bwBtn.onclick = () => {
+      filterMode = "bw";
+      bwBtn.classList.add("active");
+      colorBtn.classList.remove("active");
+      applyFilterStyles();
+      if (frames.length) drawStrips();
+    };
 
-      rctx.fillStyle = fg;
-      rctx.font = "800 18px monospace";
-  
+    colorBtn.onclick = () => {
+      filterMode = "color";
+      colorBtn.classList.add("active");
+      bwBtn.classList.remove("active");
+      applyFilterStyles();
+      if (frames.length) drawStrips();
+    };
+
+    musicBtn.onclick = () => {
+      musicOn = !musicOn;
+      musicBtn.textContent = musicOn ? "Music: On" : "Music: Off";
+      if (!musicOn) stopMusic();
+      else if (busy) startMusic();
+    };
+
+    frameColor.oninput = drawStrips;
+    noteInput.oninput = drawStrips;
+
+    clearBtn.onclick = () => {
+      if (busy) return;
+      frames = [];
+      drawStrips();
+      statusText.textContent = "Cleared.";
+    };
+
+    startBtn.onclick = async () => {
+      if (busy) return;
+      busy = true;
+      startBtn.disabled = true;
+      frames = [];
+      startMusic();
+
+      for (let i = 0; i < 8; i++) {
+        poseLabel.textContent = prompts[i % prompts.length];
+        statusText.textContent = `Pose ${i + 1} of 8...`;
+        await sleep(700);
+        countBox.style.display = "flex";
+        for (let n = 3; n >= 1; n--) {
+          countBox.textContent = String(n);
+          await sleep(750);
+        }
+        countBox.style.display = "none";
+        flashBox.style.opacity = "0.85";
+        await sleep(120);
+        flashBox.style.opacity = "0";
+        frames.push(capturePhoto(i));
+        await sleep(450);
+      }
+
+      stopMusic();
+      poseLabel.textContent = "★ MELAIA.STAR ★";
+      devBox.style.display = "flex";
+      statusText.textContent = "DEVELOPING...";
+      await sleep(1600);
+      devBox.style.display = "none";
+      drawStrips();
+      statusText.textContent = "Done! Save your PNG below.";
+      startBtn.disabled = false;
+      busy = false;
+    };
+
+    saveBtn.onclick = () => {
+      drawStrips();
+      const link = document.createElement("a");
+      link.download = "melaia-star.png";
+      link.href = stripCanvas.toDataURL("image/png");
+      link.click();
+    };
+
+    printBtn.onclick = () => {
+      drawStrips();
+      window.print();
+    };
+
+    drawStrips();
+    runFallbackPreview();
+    startRealCamera();
+  </script>
+</body>
+</html>
