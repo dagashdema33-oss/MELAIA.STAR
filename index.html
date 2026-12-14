@@ -118,6 +118,16 @@
       flex-wrap: wrap;
       gap: 8px;
     }
+    button {
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      user-select: none;
+      touch-action: manipulation;
+    }
+    button:focus:not(:focus-visible) {
+      outline: none;
+      box-shadow: none;
+    }
     .chip {
       height: 34px;
       padding: 0 12px;
@@ -154,6 +164,7 @@
       font-family: inherit;
       font-size: 0.85rem;
       padding: 0 8px;
+      -webkit-tap-highlight-color: transparent;
     }
     input[type="color"] {
       padding: 2px;
@@ -671,15 +682,4 @@
     }
 
     function drawZoomedCover(ctx, src, sw, sh, dw, dh, z) {
-      const scale = Math.max(dw / sw, dh / sh) * z;
-      const w = sw * scale;
-      const h = sh * scale;
-      const x = (dw - w) / 2;
-      const y = (dh - h) / 2;
-      ctx.fillStyle = "#111";
-      ctx.fillRect(0, 0, dw, dh);
-      ctx.drawImage(src, x, y, w, h);
-    }
-
-    function snapPose(idx) {
- 
+      co
